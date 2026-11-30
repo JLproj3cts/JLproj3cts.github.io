@@ -1,0 +1,8 @@
+#!/bin/sh
+# Antes de cada commit: identidad de Git correcta y tests (incluida la lista local de términos prohibidos).
+node scripts/check-git-author.mjs || exit 1
+if [ ! -f privacidad.local.json ]; then
+  echo "✖ Falta privacidad.local.json: sin él no se puede comprobar que no se publiquen datos personales." >&2
+  exit 1
+fi
+npx --no-install vitest run --silent || { echo "✖ Tests fallidos: commit bloqueado." >&2; exit 1; }

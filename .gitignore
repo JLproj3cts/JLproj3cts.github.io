@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.env.*
+
+# Solo local: notas personales y lista de términos que nunca deben publicarse
+NOTAS.md
+privacidad.local.json
+.claude/
+CLAUDE.md
