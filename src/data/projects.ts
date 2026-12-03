@@ -36,7 +36,7 @@ export const projects: Project[] = [
     tagline: 'Enciclopedia web full-stack',
     context: 'Proyecto personal',
     year: '2026',
-    status: 'v1.8 · desarrollo local',
+    status: 'v1.9 · publicada',
     featured: true,
     description: [
       'Enciclopedia Pokémon independiente que reúne en una sola web la Pokédex de todos los juegos principales, herramientas para jugar (Shiny Hunting, Builder de equipos, calculadora de captura, tabla de tipos y comparador) y una wiki de movimientos, habilidades, objetos, naturalezas, juegos y ligas.',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       { src: 'projects/pokezukan/05-shiny.webp', alt: 'Shiny Hunting: Pokédex variocolor por juego, encuentros y registro' },
       { src: 'projects/pokezukan/06-tipos.webp', alt: 'Tabla de efectividad de tipos por generación' },
     ],
-    links: [],
+    links: [{ label: 'Ver la web', url: 'https://pokezukan.pages.dev' }],
     codeNote: 'Repositorio privado: código disponible bajo petición.',
     notice: 'Proyecto no oficial y sin ánimo de lucro. Pokémon © Nintendo / Creatures / GAME FREAK / The Pokémon Company',
   },
