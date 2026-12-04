@@ -9,7 +9,7 @@ proyectos con capturas, descripción técnica y stack.
 
 | Proyecto | Descripción | Stack principal |
 | --- | --- | --- |
-| **PokeZukan** | Enciclopedia web full-stack con pipeline de datos trazable, cuentas, i18n (11 idiomas) y 42 temas | React, TypeScript, Java, Spring Boot, PostgreSQL |
+| [**PokeShirube**](https://pokeshirube.pages.dev) | Enciclopedia web full-stack con pipeline de datos trazable, cuentas, i18n (11 idiomas) y 42 temas | React, TypeScript, Java, Spring Boot, PostgreSQL |
 | **BeatSonar** | Red social de descubrimiento musical con recomendador por contenido y visualización en tiempo real | Node.js, Express, SQLite, Canvas, Web Audio API, Docker |
 
 ## Tecnologías
@@ -68,5 +68,5 @@ scripts/              Conversión de imágenes y utilidades de desarrollo
 © 2026 JLproj3cts. Todos los derechos reservados. El código se muestra con fines de consulta; no se concede licencia de
 uso, copia ni distribución.
 
-Las capturas pueden incluir material de terceros, atribuido en la ficha de cada proyecto. PokeZukan es un proyecto no
+Las capturas pueden incluir material de terceros, atribuido en la ficha de cada proyecto. PokeShirube es un proyecto no
 oficial y sin ánimo de lucro; Pokémon © Nintendo / Creatures / GAME FREAK / The Pokémon Company.

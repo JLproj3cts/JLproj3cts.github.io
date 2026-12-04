@@ -32,7 +32,7 @@ import type { Project } from '../types';
 export const projects: Project[] = [
   {
     slug: 'pokezukan',
-    title: 'PokeZukan',
+    title: 'PokeShirube',
     tagline: 'Enciclopedia web full-stack',
     context: 'Proyecto personal',
     year: '2026',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       { src: 'projects/pokezukan/05-shiny.webp', alt: 'Shiny Hunting: Pokédex variocolor por juego, encuentros y registro' },
       { src: 'projects/pokezukan/06-tipos.webp', alt: 'Tabla de efectividad de tipos por generación' },
     ],
-    links: [{ label: 'Ver la web', url: 'https://pokezukan.pages.dev' }],
+    links: [{ label: 'Ver la web', url: 'https://pokeshirube.pages.dev' }],
     codeNote: 'Repositorio privado: código disponible bajo petición.',
     notice: 'Proyecto no oficial y sin ánimo de lucro. Pokémon © Nintendo / Creatures / GAME FREAK / The Pokémon Company',
   },
