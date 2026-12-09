@@ -96,6 +96,9 @@ export function App() {
               {projects.map((p) => (
                 <ProjectCard key={p.slug} project={p} onOpenImage={(project, index) => setViewer({ project, index })} />
               ))}
+              <div className="project-soon">
+                <p className="project-soon__label">Próximamente</p>
+              </div>
             </div>
           </div>
         </section>

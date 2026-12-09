@@ -10,7 +10,8 @@ import type { Project } from '../types';
  *   2. Copia el bloque PLANTILLA de abajo, pégalo en la lista y rellénalo.
  *   3. `npm test` comprueba que no falta nada (capturas, enlaces, datos personales). Después, commit y push.
  *
- * El orden de la lista es el orden en la web. `featured: true` hace la tarjeta más grande.
+ * El orden de la lista es el orden en la web. `featured: true` hace la tarjeta más grande y `maintained: true` muestra
+ * las etiquetas «Mantenimiento activo» y «Actualizaciones activas». Al final de la lista se muestra siempre la tarjeta «Próximamente».
  *
  * PLANTILLA (cópiala sin los asteriscos):
  *
@@ -21,6 +22,7 @@ import type { Project } from '../types';
  *     context: 'Proyecto personal',
  *     year: '2027',
  *     status: 'v1.0',
+ *     maintained: true,
  *     description: ['Párrafo que explica el problema que resuelve y qué hace.'],
  *     highlights: ['Logro técnico concreto 1', 'Logro técnico concreto 2'],
  *     technologies: ['React', 'TypeScript'],
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     year: '2026',
     status: 'v1.16 · publicada',
     featured: true,
+    maintained: true,
     description: [
       'Enciclopedia Pokémon independiente que reúne en una sola web la Pokédex de todos los juegos principales, herramientas para jugar (calculadora de daño y de captura, Shiny Hunting, Builder de equipos, tabla de tipos y comparador) y una wiki de movimientos, habilidades, objetos, naturalezas, mecánicas, juegos y líderes de cada liga.',
       'Su prioridad es la fiabilidad: cada dato procede de una fuente revisada, se importa en lotes trazables con la versión exacta de la fuente y solo se publica después de validarse. Si una fuente no tiene un dato, la web no lo muestra.',
@@ -86,6 +89,7 @@ export const projects: Project[] = [
     year: '2026',
     status: 'v1.3 · publicada',
     featured: true,
+    maintained: true,
     description: [
       'Web para descubrir música con un sonar: eliges un punto de partida (un artista, un género o tus propios gustos), lanzas un ping y el radar muestra todo lo que se le parece; cuanto más cerca del centro, más afinidad. Cada contacto suena al momento con una vista previa.',
       'Trabaja sobre el catálogo completo de Deezer y los 2.230 géneros de MusicBrainz sin base de datos propia de música, e incluye fichas de artista, buscador global, reproductor con cola, preferencias con un árbol de géneros y cuentas opcionales con amistades y clanes.',

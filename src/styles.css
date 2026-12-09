@@ -11,6 +11,7 @@
   --accent-soft: #e3e9fb;
   --notice: #7a5a00;
   --notice-bg: #fbf3dc;
+  --live: #1a8f4c;
   --shadow: 0 1px 2px rgb(20 20 30 / 6%), 0 8px 24px rgb(20 20 30 / 6%);
 
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -34,6 +35,7 @@
     --accent-soft: #1c2640;
     --notice: #f0cf74;
     --notice-bg: #2a2412;
+    --live: #4ade80;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
   }
 }
@@ -472,6 +474,58 @@ p {
   font-weight: 600;
 }
 
+.project__live {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project__live li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--live) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--live) 12%, transparent);
+  color: var(--text);
+  font: 500 0.8rem/1.4 var(--mono);
+}
+
+.project__live-dot {
+  --dot: var(--live);
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--dot) 60%, transparent);
+  animation: live-pulse 2s ease-out infinite;
+}
+
+.project__live-dot--updates {
+  --dot: var(--accent);
+  animation-delay: 1s;
+}
+
+.project__live li:has(.project__live-dot--updates) {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+@keyframes live-pulse {
+  to {
+    box-shadow: 0 0 0 0.45rem transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project__live-dot,
+  .project-soon__label {
+    animation: none;
+  }
+}
+
 .project__text {
   color: var(--muted);
 }
@@ -499,6 +553,40 @@ p {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
+}
+
+.project-soon {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 3rem) 1rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--accent) 5%, transparent) 14px 15px),
+    var(--bg-alt);
+}
+
+.project-soon__label {
+  /* el margen derecho compensa el espaciado de la última letra para centrar la palabra */
+  margin-right: -0.4em;
+  background: linear-gradient(100deg, var(--muted) 35%, var(--accent) 50%, var(--muted) 65%) 0 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font: 700 clamp(1.4rem, 5vw, 2.4rem)/1 var(--mono);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  animation: soon-shine 3.5s linear infinite;
+}
+
+@keyframes soon-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
 .project__notice {

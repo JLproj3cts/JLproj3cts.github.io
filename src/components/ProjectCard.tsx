@@ -47,6 +47,18 @@ export function ProjectCard({ project, onOpenImage }: Props) {
           {project.title}
         </h3>
         <p className="project__tagline">{project.tagline}</p>
+        {project.maintained && (
+          <ul className="project__live" aria-label="Estado del proyecto">
+            <li>
+              <span className="project__live-dot" aria-hidden="true" />
+              Mantenimiento activo
+            </li>
+            <li>
+              <span className="project__live-dot project__live-dot--updates" aria-hidden="true" />
+              Actualizaciones activas
+            </li>
+          </ul>
+        )}
 
         {project.description.map((p) => (
           <p key={p.slice(0, 40)} className="project__text">

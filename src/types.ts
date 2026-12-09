@@ -33,6 +33,8 @@ export interface Project {
   links: ProjectLink[];
   /** Aviso legal o de derechos que debe verse en la ficha. */
   notice?: string;
+  /** El proyecto sigue vivo: muestra las etiquetas «Mantenimiento activo» y «Actualizaciones activas». */
+  maintained?: boolean;
   /** Destacar el proyecto (se muestra más grande). */
   featured?: boolean;
 }
