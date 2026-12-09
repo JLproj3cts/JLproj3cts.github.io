@@ -54,7 +54,7 @@ export function ProjectCard({ project, onOpenImage }: Props) {
               Mantenimiento activo
             </li>
             <li>
-              <span className="project__live-dot project__live-dot--updates" aria-hidden="true" />
+              <span className="project__live-dot" aria-hidden="true" />
               Actualizaciones activas
             </li>
           </ul>

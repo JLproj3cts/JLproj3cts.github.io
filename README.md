@@ -15,7 +15,7 @@ proyectos con capturas, descripción técnica y stack.
 ## Tecnologías
 
 - **React 19** y **TypeScript** (modo estricto), empaquetado con **Vite**
-- **CSS** propio sin frameworks, con diseño adaptable y modo claro/oscuro automático
+- **CSS** propio sin frameworks, con diseño adaptable y modo claro/oscuro: sigue al sistema y se puede cambiar con un botón que recuerda la elección
 - **Vitest** para validar el contenido: campos obligatorios, capturas existentes, enlaces y privacidad
 - **GitHub Actions** + **GitHub Pages** para compilar, probar y publicar en cada push a `main`
 - **sharp** para convertir las capturas a WebP

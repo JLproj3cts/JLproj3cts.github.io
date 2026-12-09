@@ -5,6 +5,7 @@ import type { Project } from './types';
 import { ProjectCard } from './components/ProjectCard';
 import { Lightbox } from './components/Lightbox';
 import { Contact } from './components/Contact';
+import { ThemeToggle } from './components/ThemeToggle';
 
 const NAV = [
   { id: 'sobre-mi', label: 'Sobre mí' },
@@ -38,6 +39,7 @@ export function App() {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
         </div>
       </header>
 
