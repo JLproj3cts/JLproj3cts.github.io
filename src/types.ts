@@ -31,8 +31,6 @@ export interface Project {
   screenshots: Screenshot[];
   /** Demo, repositorio público, vídeo… Vacío si no hay nada público. */
   links: ProjectLink[];
-  /** Nota sobre el código cuando el repositorio no es público. */
-  codeNote?: string;
   /** Aviso legal o de derechos que debe verse en la ficha. */
   notice?: string;
   /** Destacar el proyecto (se muestra más grande). */

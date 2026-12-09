@@ -105,7 +105,6 @@ p {
   margin-inline: auto;
 }
 
-
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -155,7 +154,6 @@ p {
   font-size: 0.85rem;
 }
 
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -169,7 +167,6 @@ p {
   color: var(--text);
   font: 500 0.8rem/1.5 var(--mono);
 }
-
 
 /* ─── Cabecera ───────────────────────────────────────────────────────────────────────────── */
 .topbar {
@@ -233,8 +230,8 @@ p {
   .topbar__inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
-    padding-block: 0.6rem;
+    gap: 0.15rem;
+    padding-block: 0.5rem;
   }
 
   .topbar__nav {
@@ -247,13 +244,13 @@ p {
   }
 
   html {
-    scroll-padding-top: 110px;
+    scroll-padding-top: 100px;
   }
 }
 
 /* ─── Hero ───────────────────────────────────────────────────────────────────────────────── */
 .hero {
-  padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem);
+  padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4rem);
   background:
     radial-gradient(60rem 30rem at 85% -10%, var(--accent-soft), transparent 70%),
     var(--bg);
@@ -279,22 +276,16 @@ p {
   font-weight: 600;
 }
 
-
-
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 2.25rem;
+  margin-top: clamp(1.5rem, 4vw, 2rem);
 }
-
-
-
 
 /* ─── Secciones ──────────────────────────────────────────────────────────────────────────── */
 .section {
-  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 
 .section--alt {
@@ -305,7 +296,7 @@ p {
   display: flex;
   align-items: baseline;
   gap: 0.8rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
   font-size: clamp(1.8rem, 4vw, 2.4rem);
   letter-spacing: -0.02em;
 }
@@ -316,7 +307,7 @@ p {
 }
 
 .subheading {
-  margin: 2rem 0 1rem;
+  margin: 0 0 1rem;
   color: var(--muted);
   font: 600 0.8rem/1.4 var(--mono);
   letter-spacing: 0.08em;
@@ -330,14 +321,16 @@ p {
 /* ─── Proyectos ──────────────────────────────────────────────────────────────────────────── */
 .projects {
   display: grid;
-  gap: 2rem;
+  gap: clamp(1.25rem, 3vw, 2rem);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
 }
 
 .project {
   display: flex;
   flex-direction: column;
+  /* clip y no hidden: hidden convierte la tarjeta en contenedor de desplazamiento y rompe la galería sticky */
   overflow: hidden;
+  overflow: clip;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -355,8 +348,12 @@ p {
   }
 
   .project--featured .project__media {
-    justify-content: center;
     padding: 1.25rem;
+  }
+
+  .project--featured .project__gallery {
+    position: sticky;
+    top: calc(60px + 1.25rem);
   }
 
   .project--featured:nth-child(even) .project__media {
@@ -365,11 +362,14 @@ p {
 }
 
 .project__media {
+  padding: 0.9rem;
+  background: var(--bg-alt);
+}
+
+.project__gallery {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: 0.9rem;
-  background: var(--bg-alt);
 }
 
 .project__cover {
@@ -452,8 +452,8 @@ p {
 .project__body {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  gap: 0.8rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
 }
 
 .project__meta {
@@ -462,7 +462,7 @@ p {
 }
 
 .project__title {
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
   letter-spacing: -0.02em;
 }
 
@@ -499,11 +499,6 @@ p {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-}
-
-.project__code-note {
-  color: var(--muted);
-  font: 500 0.82rem/1.4 var(--mono);
 }
 
 .project__notice {
@@ -587,36 +582,29 @@ p {
 /* ─── Sobre mí y tecnologías ───────────────────────────────────────────────────────────── */
 .about {
   display: grid;
-  gap: 2.5rem;
-}
-
-@media (min-width: 900px) {
-  .about {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 4rem;
-  }
+  gap: clamp(2rem, 4vw, 2.5rem);
 }
 
 .about__text {
-  max-width: 52ch;
-  font-size: 1.15rem;
+  max-width: 68ch;
+  font-size: clamp(1.05rem, 2vw, 1.15rem);
 }
 
 .skills {
   display: grid;
-  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 0.75rem;
   margin: 0;
 }
 
 .skills__group {
   display: grid;
-  gap: 0.45rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.skills__group:last-child {
-  border-bottom: 0;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
 }
 
 .skills dt {
@@ -638,12 +626,12 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 /* ─── Pie ────────────────────────────────────────────────────────────────────────────────── */
 .footer {
-  padding: 2rem 0;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;

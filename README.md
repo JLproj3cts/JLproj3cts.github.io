@@ -9,8 +9,8 @@ proyectos con capturas, descripción técnica y stack.
 
 | Proyecto | Descripción | Stack principal |
 | --- | --- | --- |
-| [**PokeShirube**](https://pokeshirube.pages.dev) | Enciclopedia web full-stack con pipeline de datos trazable, cuentas, i18n (11 idiomas) y 42 temas | React, TypeScript, Java, Spring Boot, PostgreSQL |
-| **BeatSonar** | Red social de descubrimiento musical con recomendador por contenido y visualización en tiempo real | Node.js, Express, SQLite, Canvas, Web Audio API, Docker |
+| [**PokeShirube**](https://pokeshirube.pages.dev) | Enciclopedia web full-stack con pipeline de datos trazable, calculadora de daño de todas las generaciones, cuentas, i18n (16 variantes de idioma) y 42 temas | React, TypeScript, Java, Spring Boot, PostgreSQL, Cloudflare |
+| [**BeatSonar**](https://beatsonar.pages.dev) | Descubrimiento musical con un sonar interactivo sobre el catálogo de Deezer y los géneros de MusicBrainz, con cuentas opcionales | JavaScript, Canvas, Web Audio API, Cloudflare Pages y D1 |
 
 ## Tecnologías
 
