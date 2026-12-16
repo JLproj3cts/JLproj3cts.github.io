@@ -6,7 +6,7 @@
 export type Theme = 'light' | 'dark';
 
 export const THEME_KEY = 'theme';
-const THEME_COLOR: Record<Theme, string> = { light: '#f5f4ef', dark: '#0f1216' };
+const THEME_COLOR: Record<Theme, string> = { light: '#f1f3f6', dark: '#0e1622' };
 
 export function systemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

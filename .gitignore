@@ -10,3 +10,6 @@ NOTAS.md
 privacidad.local.json
 .claude/
 CLAUDE.md
+
+# Capturas y registros de Playwright
+.playwright-mcp/

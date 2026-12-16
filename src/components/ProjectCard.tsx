@@ -6,18 +6,25 @@ interface Props {
   onOpenImage: (project: Project, index: number) => void;
 }
 
+/** Ancla de cada proyecto: la usan el índice de la portada y la propia tarjeta. */
+export const projectAnchor = (slug: string) => `proyecto-${slug}`;
+
 export function ProjectCard({ project, onOpenImage }: Props) {
   const [cover, ...rest] = project.screenshots;
-  const headingId = `project-${project.slug}`;
+  const headingId = `${projectAnchor(project.slug)}-titulo`;
 
   return (
-    <article className={`project${project.featured ? ' project--featured' : ''}`} aria-labelledby={headingId}>
+    <article
+      id={projectAnchor(project.slug)}
+      className={`project${project.featured ? ' project--featured' : ''}`}
+      aria-labelledby={headingId}
+    >
       <div className="project__media">
         <div className="project__gallery">
           {cover ? (
             <button type="button" className="project__cover" onClick={() => onOpenImage(project, 0)}>
               <img src={asset(cover.src)} alt={cover.alt} loading="lazy" decoding="async" width={1500} height={1000} />
-              <span className="project__zoom">Ver capturas ({project.screenshots.length})</span>
+              <span className="project__zoom">Ver las {project.screenshots.length} capturas</span>
             </button>
           ) : (
             <div className="project__placeholder" aria-hidden="true">
@@ -39,14 +46,18 @@ export function ProjectCard({ project, onOpenImage }: Props) {
       </div>
 
       <div className="project__body">
-        <p className="project__meta">
-          {project.context} · {project.year}
-          {project.status && <> · {project.status}</>}
-        </p>
-        <h3 id={headingId} className="project__title">
-          {project.title}
-        </h3>
-        <p className="project__tagline">{project.tagline}</p>
+        <header className="project__head">
+          <h3 id={headingId} className="project__title">
+            {project.title}
+          </h3>
+          <p className="project__tagline">{project.tagline}</p>
+          <ul className="project__facts" aria-label="Datos del proyecto">
+            <li>{project.context}</li>
+            <li>{project.year}</li>
+            {project.status && <li>{project.status}</li>}
+          </ul>
+        </header>
+
         {project.maintained && (
           <ul className="project__live" aria-label="Estado del proyecto">
             <li>
@@ -66,15 +77,17 @@ export function ProjectCard({ project, onOpenImage }: Props) {
           </p>
         ))}
 
+        <h4 className="project__subhead">Lo más destacado</h4>
         <ul className="project__highlights">
           {project.highlights.map((h) => (
             <li key={h.slice(0, 40)}>{h}</li>
           ))}
         </ul>
 
-        <ul className="chips" aria-label="Tecnologías">
+        <h4 className="project__subhead">Tecnologías</h4>
+        <ul className="tags" aria-label={`Tecnologías de ${project.title}`}>
           {project.technologies.map((t) => (
-            <li key={t} className="chip">
+            <li key={t} className="tag">
               {t}
             </li>
           ))}
@@ -83,8 +96,10 @@ export function ProjectCard({ project, onOpenImage }: Props) {
         {project.links.length > 0 && (
           <div className="project__links">
             {project.links.map((l) => (
-              <a key={l.url} className="button button--small" href={l.url} target="_blank" rel="noopener noreferrer">
-                {l.label} <span aria-hidden="true">↗</span>
+              <a key={l.url} className="button button--primary" href={l.url} target="_blank" rel="noopener noreferrer">
+                {l.label}
+                <span className="visually-hidden"> de {project.title} (se abre en otra pestaña)</span>
+                <ExternalIcon />
               </a>
             ))}
           </div>
@@ -93,5 +108,13 @@ export function ProjectCard({ project, onOpenImage }: Props) {
         {project.notice && <p className="project__notice">{project.notice}</p>}
       </div>
     </article>
+  );
+}
+
+export function ExternalIcon() {
+  return (
+    <svg className="icon-external" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9 2h5v5M14 2 7.5 8.5" />
+    </svg>
   );
 }

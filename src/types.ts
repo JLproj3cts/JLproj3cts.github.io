@@ -55,6 +55,8 @@ export interface Profile {
   /** Nombre público (usuario de GitHub). */
   handle: string;
   role: string;
+  /** Una frase para la portada: qué hace y cómo trabaja. */
+  pitch: string;
   /** Presentación breve (3-4 líneas) sin datos identificables. */
   about: string;
   skills: SkillGroup[];

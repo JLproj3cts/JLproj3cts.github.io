@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { projects } from './data/projects';
 import { profile } from './data/profile';
 import type { Project } from './types';
-import { ProjectCard } from './components/ProjectCard';
+import { ExternalIcon, ProjectCard, projectAnchor } from './components/ProjectCard';
 import { Lightbox } from './components/Lightbox';
 import { Contact } from './components/Contact';
 import { ThemeToggle } from './components/ThemeToggle';
 
 const NAV = [
-  { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'proyectos', label: 'Proyectos' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'contacto', label: 'Contacto' },
 ];
 
@@ -26,7 +26,9 @@ export function App() {
         <div className="container topbar__inner">
           <a className="brand" href="#inicio" aria-label={`${profile.handle}, inicio`}>
             <span className="brand__mark" aria-hidden="true">
-              {'</>'}
+              <svg viewBox="0 0 64 64" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M24 20 12 32l12 12M40 20l12 12-12 12M35 16l-6 32" />
+              </svg>
             </span>
             {profile.handle}
           </a>
@@ -44,31 +46,80 @@ export function App() {
       </header>
 
       <main id="inicio">
-        <section className="hero">
+        <section className="hero" aria-labelledby="hero-titulo">
+          <div className="container hero__inner">
+            <div className="hero__intro">
+              <p className="hero__role">{profile.role}</p>
+              <h1 id="hero-titulo" className="hero__title">
+                {profile.handle}
+              </h1>
+              <p className="hero__pitch">{profile.pitch}</p>
+              <div className="hero__actions">
+                <a className="button button--primary" href="#proyectos">
+                  Ver los proyectos
+                </a>
+                <a className="button" href="#contacto">
+                  Contactar
+                </a>
+                <a className="button button--quiet" href={profile.contact.github} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                  <span className="visually-hidden"> (se abre en otra pestaña)</span>
+                  <ExternalIcon />
+                </a>
+              </div>
+            </div>
+
+            <div className="showcase">
+              <h2 className="showcase__title">Publicados y en mantenimiento</h2>
+              <ul className="showcase__list">
+                {projects.map((p, i) => (
+                  <li key={p.slug} style={{ '--i': i } as CSSProperties}>
+                    <a className="showcase__row" href={`#${projectAnchor(p.slug)}`}>
+                      <span className="showcase__name">{p.title}</span>
+                      <span className="showcase__desc">{p.tagline}</span>
+                      {p.status && (
+                        <span className="showcase__state">
+                          <span className="project__live-dot" aria-hidden="true" />
+                          {p.status}
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="proyectos" className="section" aria-labelledby="proyectos-titulo">
           <div className="container">
-            <p className="eyebrow">Portfolio</p>
-            <h1 className="hero__title">{profile.handle}</h1>
-            <p className="hero__role">{profile.role}</p>
-            <div className="hero__actions">
-              <a className="button button--primary" href="#proyectos">
-                Ver proyectos
-              </a>
-              <a className="button" href="#contacto">
-                Contacto
-              </a>
-              <a className="button" href={profile.contact.github} target="_blank" rel="noopener noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
+            <header className="section__head">
+              <h2 id="proyectos-titulo" className="section__title">
+                Proyectos
+              </h2>
+              <p className="section__lede">
+                Productos completos, publicados y abiertos a cualquiera. Pulsa una captura para verla a tamaño completo.
+              </p>
+            </header>
+            <div className="projects">
+              {projects.map((p) => (
+                <ProjectCard key={p.slug} project={p} onOpenImage={(project, index) => setViewer({ project, index })} />
+              ))}
+              <div className="project-soon">
+                <p className="project-soon__label">Próximamente</p>
+              </div>
             </div>
           </div>
         </section>
 
         <section id="sobre-mi" className="section section--alt" aria-labelledby="sobre-mi-titulo">
           <div className="container about">
-            <div>
-              <SectionHeading id="sobre-mi-titulo" kicker="01" title="Sobre mí" />
+            <header className="about__intro">
+              <h2 id="sobre-mi-titulo" className="section__title">
+                Sobre mí
+              </h2>
               <p className="about__text">{profile.about}</p>
-            </div>
+            </header>
             <div>
               <h3 className="subheading">Tecnologías que uso</h3>
               <dl className="skills">
@@ -76,9 +127,9 @@ export function App() {
                   <div key={g.name} className="skills__group">
                     <dt>{g.name}</dt>
                     <dd>
-                      <ul className="chips">
+                      <ul className="tags">
                         {g.items.map((i) => (
-                          <li key={i} className="chip">
+                          <li key={i} className="tag">
                             {i}
                           </li>
                         ))}
@@ -91,23 +142,11 @@ export function App() {
           </div>
         </section>
 
-        <section id="proyectos" className="section" aria-labelledby="proyectos-titulo">
+        <section id="contacto" className="section" aria-labelledby="contacto-titulo">
           <div className="container">
-            <SectionHeading id="proyectos-titulo" kicker="02" title="Proyectos" />
-            <div className="projects">
-              {projects.map((p) => (
-                <ProjectCard key={p.slug} project={p} onOpenImage={(project, index) => setViewer({ project, index })} />
-              ))}
-              <div className="project-soon">
-                <p className="project-soon__label">Próximamente</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contacto" className="section section--alt" aria-labelledby="contacto-titulo">
-          <div className="container">
-            <SectionHeading id="contacto-titulo" kicker="03" title="Contacto" />
+            <h2 id="contacto-titulo" className="section__title">
+              Contacto
+            </h2>
             <Contact contact={profile.contact} />
           </div>
         </section>
@@ -130,16 +169,5 @@ export function App() {
         />
       )}
     </>
-  );
-}
-
-function SectionHeading({ id, kicker, title }: { id: string; kicker: string; title: string }) {
-  return (
-    <h2 id={id} className="section__title">
-      <span className="section__kicker" aria-hidden="true">
-        {kicker}
-      </span>
-      {title}
-    </h2>
   );
 }

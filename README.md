@@ -11,11 +11,13 @@ proyectos con capturas, descripción técnica y stack.
 | --- | --- | --- |
 | [**PokeShirube**](https://pokeshirube.pages.dev) | Enciclopedia web full-stack con pipeline de datos trazable, calculadora de daño de todas las generaciones, cuentas, i18n (16 variantes de idioma) y 42 temas | React, TypeScript, Java, Spring Boot, PostgreSQL, Cloudflare |
 | [**BeatSonar**](https://beatsonar.pages.dev) | Descubrimiento musical con un sonar interactivo sobre el catálogo de Deezer y los géneros de MusicBrainz, con cuentas opcionales | JavaScript, Canvas, Web Audio API, Cloudflare Pages y D1 |
+| [**DrakonRol**](https://drakonrol.pages.dev) | Mesa de rol en el navegador: fichas automáticas, editor y generador de mapas, cuaderno de máster con combate por turnos, reglas y dados, sin conexión y en 16 idiomas | JavaScript, Canvas, IndexedDB, PWA, Cloudflare Pages y D1 |
 
 ## Tecnologías
 
 - **React 19** y **TypeScript** (modo estricto), empaquetado con **Vite**
 - **CSS** propio sin frameworks, con diseño adaptable y modo claro/oscuro: sigue al sistema y se puede cambiar con un botón que recuerda la elección
+- Tipografías **Bricolage Grotesque** e **IBM Plex Sans** (SIL Open Font License 1.1), autoalojadas mediante Fontsource: se sirven desde el propio dominio, sin servicios externos
 - **Vitest** para validar el contenido: campos obligatorios, capturas existentes, enlaces y privacidad
 - **GitHub Actions** + **GitHub Pages** para compilar, probar y publicar en cada push a `main`
 - **sharp** para convertir las capturas a WebP
